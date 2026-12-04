@@ -44,14 +44,14 @@ fetch('index.html').then(r=>r.text()).then(t=>{document.getElementById('css').te
 const URL_='https://ojzxbvpdfnwagrvbhfll.supabase.co',KEY='sb_publishable_TU470iSiBjuHzBi39lQvig_NVgi5QDt';
 const q=new URLSearchParams(location.search),LOCAL=q.has('local');
 const app=document.getElementById('app'),FACES=['🦊','🐼','🐸','🦁','🐙','🦄','🐯','🐨'];
-const G={lache:{name:'Lâche pas !',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Explosion pendant que tu tiens : 0.']},
-planque:{name:'La Planque',min:3,intro:'Choisis en secret ta cachette et la case à faire sauter. Tout se révèle en même temps.',rules:['Chacun choisit sa cachette puis sa cible sur son téléphone.','Survivre à la manche : +10. Chaque joueur touché : +15.','Éliminé, tu tires en fantôme : +10 par touche.','La grille rétrécit quand il reste moins de monde.']}};
+const G={lache:{name:'Hold Up',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Explosion pendant que tu tiens : 0.']},
+planque:{name:'Bunker',min:3,intro:'Choisis en secret ta cachette et la case à faire sauter. Tout se révèle en même temps.',rules:['Chacun choisit sa cachette puis sa cible sur son téléphone.','Survivre à la manche : +10. Chaque joueur touché : +15.','Éliminé, tu tires en fantôme : +10 par touche.','La grille rétrécit quand il reste moins de monde.']}};
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const box=(c,...k)=>{const e=$('div',c);e.append(...k);return e};
 const btn=(c,x,f)=>{const b=$('button',c,x);b.type='button';b.onclick=f;return b};
 const add=(...n)=>app.append(...n);
 const title=(k,n,g)=>box('title-wrap',$('p','kicker'+(g?' gold':''),k),$('h2','title',n));
-const potAt=s=>Math.floor(5*s+1.2*s*s);
+const potAt=s=>s>0?Math.max(1,Math.floor(s+.24*s*s)):0;
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const save=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}};
