@@ -44,7 +44,7 @@ fetch('index.html').then(r=>r.text()).then(t=>{document.getElementById('css').te
 const URL_='https://ojzxbvpdfnwagrvbhfll.supabase.co',KEY='sb_publishable_TU470iSiBjuHzBi39lQvig_NVgi5QDt';
 const q=new URLSearchParams(location.search),LOCAL=q.has('local');
 const app=document.getElementById('app'),FACES=['🦊','🐼','🐸','🦁','🐙','🦄','🐯','🐨'];
-const G={lache:{name:'Hold Up',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Explosion pendant que tu tiens : 0.']},
+const G={lache:{name:'Hold Up',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Ça explose au hasard entre 2 et 12 secondes. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Ça explose au hasard entre 2 et 12 secondes.','Explosion pendant que tu tiens : 0.']},
 planque:{name:'Bunker',min:3,intro:'Choisis en secret ta cachette et la case à faire sauter. Tout se révèle en même temps.',rules:['Chacun choisit sa cachette puis sa cible sur son téléphone.','Survivre à la manche : +10. Chaque joueur touché : +15.','Éliminé, tu tires en fantôme : +10 par touche.','La grille rétrécit quand il reste moins de monde.']}};
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const box=(c,...k)=>{const e=$('div',c);e.append(...k);return e};
@@ -226,7 +226,7 @@ function lache(p){
           if(!local.said[x.id]){local.said[x.id]=1;const t=$('p','toast',x.id===me.id?'Encaissé '+res+' pts':x.name+' a lâché à '+res+' pts');feed.innerHTML='';feed.append(t)}}
         else mark(m[x.id],x.hold||(x.id===me.id&&held)?'in':x.on?'':'dead')});
       const n=part().filter(x=>x.on),h=n.filter(x=>x.hold).length;
-      msg.textContent=st==='hold'?h+'/'+n.length+' doigts posés':st==='count'?'Ne lâche pas…':got?'Regarde les autres transpirer':'Lève le doigt pour encaisser'}}
+      msg.textContent=st==='hold'?h+'/'+n.length+' doigts posés · ça explose entre 2 et 12 s':st==='count'?'Ça explose entre 2 et 12 s':got?'Regarde les autres transpirer':'Boum entre 2 et 12 s · lève le doigt pour encaisser'}}
   upd()}
 
 /* La Planque */
