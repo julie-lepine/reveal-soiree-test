@@ -44,14 +44,14 @@ fetch('index.html').then(r=>r.text()).then(t=>{document.getElementById('css').te
 const URL_='https://ojzxbvpdfnwagrvbhfll.supabase.co',KEY='sb_publishable_TU470iSiBjuHzBi39lQvig_NVgi5QDt';
 const q=new URLSearchParams(location.search),LOCAL=q.has('local');
 const app=document.getElementById('app'),FACES=['🦊','🐼','🐸','🦁','🐙','🦄','🐯','🐨'];
-const G={lache:{name:'Hold Up',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Ça explose au hasard entre 2 et 60 secondes. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Ça explose au hasard entre 2 et 60 secondes.','Explosion pendant que tu tiens : 0.']},
+const G={lache:{name:'Hold Up',min:2,intro:'La cagnotte monte tant que ton doigt reste posé. Lève-le pour encaisser. Ça explose au hasard entre 2 et 46 points. Si ça explose pendant que tu tiens, tu marques zéro.',rules:['Chacun pose son doigt sur son écran.','Quand tout le monde tient, le décompte part.','Lève le doigt quand tu veux pour encaisser la cagnotte.','Ça explose au hasard entre 2 et 46 points.','Explosion pendant que tu tiens : 0.']},
 planque:{name:'Bunker',min:3,intro:'Choisis en secret ta cachette et la case à faire sauter. Tout se révèle en même temps.',rules:['Chacun choisit sa cachette puis sa cible sur son téléphone.','Survivre à la manche : +10. Chaque joueur touché : +15.','Éliminé, tu tires en fantôme : +10 par touche.','La grille rétrécit quand il reste moins de monde.']}};
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const box=(c,...k)=>{const e=$('div',c);e.append(...k);return e};
 const btn=(c,x,f)=>{const b=$('button',c,x);b.type='button';b.onclick=f;return b};
 const add=(...n)=>app.append(...n);
 const title=(k,n,g)=>box('title-wrap',$('p','kicker'+(g?' gold':''),k),$('h2','title',n));
-const potAt=s=>s>0?Math.max(1,Math.floor(1.5*s+.01*s*s)):0;
+const potAt=s=>s>0?Math.max(1,Math.floor(s+.24*s*s)):0;
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const save=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}};
@@ -92,7 +92,7 @@ function merge(m){if(!S||!m||typeof m.id!=='string')return;
       p={id:m.id,name:n,face:FACES.find(f=>!S.players.some(x=>x.face===f))||'🎲',score:0,gain:0,alive:true};S.players.push(p)}}
   p.on=true;p.ready=m.id===S.host||m.lid===S.lid;
   if(m.rid===S.rid&&S.in.includes(p.id)){p.hold=!!m.hold;
-    if(S.step==='run'&&p.res==null&&typeof m.res==='number')p.res=Math.max(0,Math.min(potAt(60),Math.floor(m.res)));
+    if(S.step==='run'&&p.res==null&&typeof m.res==='number')p.res=Math.max(0,Math.min(potAt(12),Math.floor(m.res)));
     if(S.step==='pick'&&m.sent&&!S.done.includes(p.id)){const ok=v=>Number.isInteger(v)&&v>=0&&v<S.cells;
       if(ok(m.aim)&&(!p.alive||ok(m.hide))){picks[p.id]={hide:p.alive?m.hide:null,aim:m.aim};S.done.push(p.id)}}}
   step()}
@@ -117,7 +117,7 @@ function startRound(n){clearTimeout(hostTimer);S.phase='game';S.n=n;S.rid=rid();
   else{const a=part().filter(p=>p.alive).length;S.step='pick';S.cells=cellsFor(a);hostTimer=setTimeout(reveal,20000);S.cols=S.cells===12?4:S.cells===4?2:3;S.result=null}
   commit()}
 function launch(){S.in=S.players.filter(p=>p.on).map(p=>p.id);S.players.forEach(p=>{p.score=0;p.alive=true});S.hist=[];startRound(1)}
-function go(){if(S.step!=='count')return;S.step='run';S.boomAt=2+Math.random()*58;runAt=performance.now();commit();
+function go(){if(S.step!=='count')return;S.step='run';S.boomAt=2+Math.random()*10;runAt=performance.now();commit();
   hostTimer=setTimeout(finishLache,S.boomAt*1000+3000)}
 function finishLache(){if(S.step!=='run')return;clearTimeout(hostTimer);S.step='done';part().forEach(p=>{p.gain=p.res||0;p.score+=p.gain});(S.hist=S.hist||[]).push({boom:potAt(S.boomAt),v:part().map(p=>[p.name,p.face,p.gain])});commit()}
 function reveal(){if(S.step!=='pick')return;clearTimeout(hostTimer);const ps=part();
@@ -211,7 +211,7 @@ function lache(p){
     let count=null;
     const loop=()=>{if(!S||key!=='L'+me.rid)return;const s=(performance.now()-local.start)/1000;
       if(s>=S.boomAt){pot.textContent='BOUM';pot.style.color='var(--hot)';flash();if(me.res==null){me.res=0;buzz([120,60,200]);push()}upd();return}
-      const h=Math.min(s/60,1),band=s<15?0:s<35?1:2;heat.style.opacity=h*.95;pot.textContent=potAt(s);pot.style.transform='scale('+(1+h*.18)+')';
+      const h=Math.min(s/12,1),band=s<3?0:s<6?1:2;heat.style.opacity=h*.95;pot.textContent=potAt(s);pot.style.transform='scale('+(1+h*.18)+')';
       if(band!==local.band&&local.pointer!==null){local.band=band;th.style.setProperty('--beat',['1s','.65s','.38s'][band]);buzz(25)}
       local.raf=requestAnimationFrame(loop)};
     upd=()=>{const st=S.step;
@@ -226,7 +226,7 @@ function lache(p){
           if(!local.said[x.id]){local.said[x.id]=1;const t=$('p','toast',x.id===me.id?'Encaissé '+res+' pts':x.name+' a lâché à '+res+' pts');feed.innerHTML='';feed.append(t)}}
         else mark(m[x.id],x.hold||(x.id===me.id&&held)?'in':x.on?'':'dead')});
       const n=part().filter(x=>x.on),h=n.filter(x=>x.hold).length;
-      msg.textContent=st==='hold'?h+'/'+n.length+' doigts posés · ça explose entre 2 et 60 s':st==='count'?'Ça explose entre 2 et 60 s':got?'Regarde les autres transpirer':'Boum entre 2 et 60 s · lève le doigt pour encaisser'}}
+      msg.textContent=st==='hold'?h+'/'+n.length+' doigts posés · ça explose entre 2 et 46 pts':st==='count'?'Ça explose entre 2 et 46 pts':got?'Regarde les autres transpirer':'Boum entre 2 et 46 pts · lève le doigt pour encaisser'}}
   upd()}
 
 /* La Planque */
